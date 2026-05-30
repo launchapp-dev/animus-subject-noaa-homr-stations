@@ -1,0 +1,74 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-noaa-homr-stations"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "NOAA HOMR station metadata subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-noaa-homr-stations"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "noaa.homr_station/list",
+  "noaa.homr_station/get",
+  "noaa.homr_station/schema",
+  "health/check",
+]
+subject_kinds = ["noaa.homr_station"]
+
+[[env]]
+key = "NOAA_HOMR_STATIONS_API_URL"
+description = "Optional NOAA HOMR station API base URL. Defaults to https://www.ncei.noaa.gov/access/homr/services/station."
+required = false
+
+[[env]]
+key = "NOAA_HOMR_STATIONS_STATE"
+description = "Optional station state or territory filter. Defaults to CA."
+required = false
+
+[[env]]
+key = "NOAA_HOMR_STATIONS_PLATFORM"
+description = "Optional station platform or network filter. Defaults to ASOS."
+required = false
+
+[[env]]
+key = "NOAA_HOMR_STATIONS_CURRENT"
+description = "Optional boolean current-station filter. Defaults to true."
+required = false
+
+[[env]]
+key = "NOAA_HOMR_STATIONS_NAME"
+description = "Optional station name search term."
+required = false
+
+[[env]]
+key = "NOAA_HOMR_STATIONS_NAME_MOD"
+description = "Optional name matching mode: is, starts, ends, or contains. Defaults to contains."
+required = false
+
+[[env]]
+key = "NOAA_HOMR_STATIONS_QID"
+description = "Optional qualified station identifier search, for example COOP:046742."
+required = false
+
+[[env]]
+key = "NOAA_HOMR_STATIONS_QID_MOD"
+description = "Optional qualified identifier matching mode."
+required = false
+
+[[env]]
+key = "NOAA_HOMR_STATIONS_LOCAL_QUERY"
+description = "Optional local text query applied to station rows after fetch."
+required = false
+
+[[env]]
+key = "NOAA_HOMR_STATIONS_LIMIT"
+description = "Optional maximum station row count from 1 to 100. Defaults to 20."
+required = false
